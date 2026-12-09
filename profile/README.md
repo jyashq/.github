@@ -1,17 +1,21 @@
 # JYAS
 
-Open tooling for computational jyotisha, built in Rust.
+**Clean-room computational astronomy for Jyotisha.**
 
-The problem this org exists to solve: serious astronomical computation for jyotisha has one
-practical gate, the Swiss Ephemeris and its AGPL / paid dual license. The plan here is an
-independent, permissively licensed alternative built from public-domain and BSD foundations
-(JPL ephemerides, IAU algorithms), so astro software can be built and shipped without that
-choke point.
+For decades, anyone building serious Jyotisha software hit the same tollbooth: the Swiss
+Ephemeris, under AGPL or a paid professional licence. Want to publish an open research tool, a web app or a
+permissively licensed library? Pay the gate, or let AGPL spread across your whole stack.
 
-## Roadmap
+JYAS removes that choke point. The astronomical core is implemented from published foundations
+(VSOP87, ELP-2000/82, IAU nutation, Meeus) and validated against NASA/JPL DE440s, under
+**Apache-2.0**, with CI mechanically rejecting encumbered code.
 
-- `jyas-ephemeris` — an Apache-2.0 Rust ephemeris crate for the jyotisha subset: ecliptic
-  longitudes and speeds, ayanamsha, mean/true nodes, whole-sign and equal houses,
-  sunrise/sunset. WASM-friendly. In development.
+## Repositories
+
+- **[jyas-ephemeris](https://github.com/jyashq/jyas-ephemeris)**: planetary longitudes and speeds,
+  the Moon and its nodes, seven ayanamsas (Lahiri by default), Placidus, equal and whole-sign
+  houses, sunrise and sunset, and panchanga boundaries. Planets land within about one arcsecond of
+  DE440s over 1900–2100. A pure standard-library Python core runs in production today; a Rust
+  core, held to the same frozen golden vectors, is next.
 
 Maintained by [@avikalpa](https://github.com/avikalpa).
